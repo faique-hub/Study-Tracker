@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--out:#d3d3d6;--bg:#f8f8fa;--card:#fcfcfe;--card2:#f2f3f7;--tx:#16161c;--mu:#8b8d9b;--bd:#e8e9f0;--ac:#2a58ff;--ac2:#7f9bff;--ok:#1fa03c;--bad:#ff3b8f;--warn:#f59e0b;--soft:#e4ecff;--blk:#1a1a1f;--sh:0 1px 0 #fff inset,0 6px 20px rgba(20,24,50,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--out:#0b0c10;--bg:#14151c;--card:#1d1f29;--card2:#181a23;--tx:#eceef6;--mu:#9a9db0;--bd:#2b2e3c;--ac:#6f8dff;--ac2:#9db1ff;--ok:#4ade80;--bad:#ff6aa8;--soft:#262b48;--blk:#eceef6;--sh:none}}
+:root[data-theme="dark"]{--out:#0b0c10;--bg:#14151c;--card:#1d1f29;--card2:#181a23;--tx:#eceef6;--mu:#9a9db0;--bd:#2b2e3c;--ac:#6f8dff;--ac2:#9db1ff;--ok:#4ade80;--bad:#ff6aa8;--soft:#262b48;--blk:#eceef6;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+.shell{width:100%;max-width:none;min-height:100vh;margin:0;background:var(--bg);border-radius:0;padding:22px clamp(14px,3vw,44px) 28px}
+.top{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.brand{font-weight:600;font-size:19px;display:flex;align-items:center;gap:8px;letter-spacing:-.3px}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0}
+nav button{flex:none;border:0;background:transparent;color:#3a3b47;padding:9px 15px;border-radius:10px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+nav button.on{background:var(--blk);color:var(--bg)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 16px}
+.ht{display:flex;align-items:center;gap:10px}
+.head h2{font-size:clamp(34px,7vw,52px);font-weight:400;letter-spacing:-2px;margin:0}
+.lk{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;cursor:pointer;color:var(--tx)}
+.rg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cmp{font-size:11px;color:var(--mu);background:var(--card2);border-radius:8px;padding:8px 10px}
+.pill{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:500;box-shadow:var(--sh)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.ct{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:17px;font-weight:500;letter-spacing:-.3px}
+.dd{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh);cursor:pointer;color:var(--tx);font-weight:700;letter-spacing:1px;font-size:12px}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:14px}.g2>.card,.g2>div>.card{margin-bottom:0}
+.g3{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}.g4 .card{margin:0}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}.g2,.g3{margin-bottom:0}.g2>.card,.g3>.card{margin-bottom:14px}.shell{padding:16px 14px}}
+.big{font-size:clamp(44px,8vw,60px);font-weight:400;letter-spacing:-2px;line-height:1.05}.big small{font-size:20px;color:var(--mu);letter-spacing:0;margin-left:4px}
+.sub{font-size:12px;color:var(--mu)}
+.scr{overflow-x:auto;padding-bottom:2px}
+.fun{display:flex;min-width:540px}
+.ya{width:34px;position:relative;margin-top:62px;height:170px;flex:none}.ya span{position:absolute;left:0;font-size:11px;color:var(--mu);transform:translateY(50%)}
+.fcs{flex:1;display:grid;grid-template-columns:repeat(5,1fr)}
+.fc{border-left:1px solid var(--bd);cursor:pointer}
+.fc.on{background:linear-gradient(180deg,rgba(110,150,255,0),rgba(110,150,255,.2))}
+.fh{height:62px;padding:0 10px}.fh small{display:block;font-size:11px;color:#b5b8c6}.fh b{font-size:24px;font-weight:400;color:#b9bcc9;letter-spacing:-.5px}
+.fc.on small,.fc.on b{color:var(--tx)}
+.fb{position:relative;height:170px}
+.fbar{position:absolute;left:10px;right:34px;bottom:0;border-radius:7px 7px 0 0;border-top:2px solid #6c8cff;background:repeating-linear-gradient(135deg,#1e47e6 0 3px,#cfdcff 3px 5px)}
+.fc.on .fbar{background:linear-gradient(180deg,#3f6dff,#1237e6)}
+.fl{position:absolute;left:calc(100% - 34px);width:44px;bottom:0;background:linear-gradient(90deg,rgba(100,130,220,.3),rgba(100,130,220,.1))}
+.hd{position:absolute;left:calc(50% - 10px);width:20px;height:6px;border-radius:4px;background:#a9c0ff;border:1px solid #fff}
+.tip{position:absolute;left:8px;z-index:3;width:max-content;max-width:230px;background:rgba(255,255,255,.92);color:#16161c;border:1px solid var(--bd);border-radius:12px;padding:5px 10px;font-size:11px;box-shadow:0 4px 14px rgba(20,24,50,.12)}
+.tip.r{left:auto;right:4px}
+.pr{margin-top:14px;border-radius:16px;background:linear-gradient(180deg,var(--soft),var(--card2));padding:8px;border:1px solid rgba(255,255,255,.8)}
+.ph{display:flex;justify-content:space-between;font-size:12.5px;color:#4a5370;padding:3px 8px 8px}
+.pi{background:var(--card);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.chip{width:112px;background:#ffe8c7;color:#d9780a;border:1px solid #f5b95d;border-radius:6px;padding:2px 8px;font:inherit;font-weight:500}
+.ln{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin:14px 0 6px}.ln em{font-style:normal;color:var(--mu);font-size:12px}
+.sl{max-height:200px;overflow:auto;padding-right:4px}
+.bar{height:13px;border-radius:8px;border:1px solid var(--c,#1e47e6);padding:1.5px;background:var(--card)}
+.bar i{display:block;height:100%;border-radius:6px;background:repeating-linear-gradient(135deg,var(--c,#1e47e6) 0 3px,var(--c2,#cfdcff) 3px 5px);transition:width .3s}
+.rc{position:relative;height:120px;margin-top:34px;display:flex;align-items:flex-end;gap:2px}
+.rc i{flex:1;border-radius:3px 3px 0 0;background:repeating-linear-gradient(135deg,#ff3b8f 0 2px,#ffd3e6 2px 4px)}
+.rc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.rc polyline{fill:none;stroke:#ff2d87;stroke-width:2}
+.t2{position:absolute;transform:translate(-50%,-10px);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600;box-shadow:0 3px 10px rgba(20,24,50,.1);z-index:2}
+.hr{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:6px}
+.dch{display:flex;gap:5px;height:126px;align-items:stretch;flex:1;min-width:150px;margin-top:30px}
+.dc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;flex:1;align-items:center}
+.dc u{width:8px;height:8px;border-radius:50%;background:#2fb457;flex:none}
+.pkt{position:absolute;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:2px 9px;font-size:11px;white-space:nowrap;box-shadow:0 3px 10px rgba(20,24,50,.1)}
+.vs{font-size:12px;color:var(--mu)}.vs b{display:block;color:var(--tx);font-size:16px;font-weight:600}
+.ins{position:relative;overflow:hidden;color:#fff;border:0;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#e8763a 0%,#e9b49a 30%,#9fb4dd 55%,#2d63d9 100%)}
+.ins::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ins>*{position:relative;z-index:1}
+.ins .pl{align-self:flex-start;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:5px 11px;font-size:12px;font-weight:500}
+.ins .n{font-size:clamp(64px,9vw,92px);font-weight:400;letter-spacing:-4px;line-height:1}.ins .sub{color:rgba(255,255,255,.9)}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1;min-width:0}
+input,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);flex:none}
+.btn{border:0;background:var(--blk);color:var(--bg);padding:9px 16px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;font-weight:500}
+.ghost{background:var(--card);border:1px solid var(--bd);color:var(--mu);padding:4px 10px;border-radius:9px;cursor:pointer;font-size:12.5px}
+.ghost.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.ghost.rv{color:var(--ac)}.ghost.rv.on,.ghost.okb{background:var(--ok);color:#fff;border-color:var(--ok)}
+.x{color:var(--bad);border-color:transparent;background:none;font-size:16px}
+.ch{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--bd);flex-wrap:wrap}
+.ch.done .nm{text-decoration:line-through;color:var(--mu)}
+.nm{flex:1;min-width:100px;word-break:break-word}
+.tag{font-size:11px;padding:2px 9px;border-radius:10px;background:var(--soft);color:var(--ac)}
+.tag.b{background:var(--bad);color:#fff}.tag.g{background:var(--ok);color:#fff}
+.mu{color:var(--mu);font-size:13px}
+.add{display:flex;gap:8px;margin-top:10px}.add input{flex:1}
+.ask{background:linear-gradient(180deg,var(--soft),var(--card2))}.ask h3{color:#4a5370;font-size:13px;font-weight:500}
+.empty{text-align:center;color:var(--mu);padding:22px 8px}
+.tpw{width:100%;padding-left:28px}.tp{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--bd)}.tp.done .nm{text-decoration:line-through;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dots{display:flex;gap:3px;margin-top:10px}.dots u{width:8px;height:8px;border-radius:50%;background:var(--bd)}.dots u.on{background:#2fb457}
+h3{margin:0 0 8px;font-size:17px;font-weight:500;letter-spacing:-.3px}
+.rs{text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top"><div class="brand"><svg width="30" height="30" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#f59e0b"/><rect x="6.5" y="6.5" width="15" height="15" rx="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 18l8-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>studytrack</div><nav id="nav"></nav></div>
+<div class="head"><div class="ht"><h2 id="ttl"></h2><button class="lk" data-a="link" title="Copy link"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 014.5 9l1-1"/></svg></button></div><div class="rg" id="dt"></div></div>
+<div id="app"></div>
+</div>
+<script>
+const KEY='study_tracker_v1';
+let S={subjects:[],tests:[],log:{},exam:{name:'',date:''},tuition:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+let tab='dash',armed=false,selCol=1,showExam=false;
+const PAL=['#1fa03c','#1e47e6','#ff3b8f','#f59e0b','#7c3aed','#0891b2'],LT=['#c2efcf','#cfdcff','#ffc9e0','#fde3b0','#dccdfc','#bdeaf3'];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const TD=()=>dk(new Date());
+const fmt=s=>s===TD()?'Today':new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const col=s=>PAL[Math.max(0,S.subjects.indexOf(s))%PAL.length];
+const find=(sid,cid)=>{const s=S.subjects.find(x=>x.id===sid);return [s,s&&s.chapters.find(c=>c.id===cid)]};
+const tps=c=>c.topics||(c.topics=[]);
+const isBk=(s,c)=>!c.done&&(c.backlog||s.type==='backlog');
+const pbar=(p,c)=>{const i=Math.max(0,PAL.indexOf(c));return `<div class="bar" style="--c:${PAL[i]};--c2:${LT[i]}"><i style="width:${p}%"></i></div>`};
+function totals(){let t=0,d=0,b=0,bt=0;S.subjects.forEach(s=>s.chapters.forEach(c=>{t++;if(c.done)d++;else if(isBk(s,c))b++;else bt+=tps(c).filter(x=>!x.done&&x.backlog).length}));return{t,d,b,bt}}
+function streak(){let n=0,d=new Date();if(!(S.log[dk(d)]>0))d.setDate(d.getDate()-1);while(S.log[dk(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+const subOpts=()=>`<datalist id="sl">${S.subjects.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>`;
+
+const CAL='<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
+const wk=o=>{const m=new Date();m.setHours(0,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7)+o*7);return m};
+const wkMin=o=>{let s=0;const m=wk(o);for(let i=0;i<7;i++){const x=new Date(m);x.setDate(x.getDate()+i);s+=S.log[dk(x)]||0}return s};
+const wkLbl=o=>{const a=wk(o),b=new Date(a);b.setDate(b.getDate()+6);const f=d=>d.toLocaleDateString('en-US',{month:'short',day:'2-digit'});return f(a)+' – '+f(b)};
+const hh=m=>(Math.round(m/6)/10)+'h';
+const dd=k=>`<button class="dd" data-a="tab" data-k="${k}" title="Open">···</button>`;
+function vDash(){
+ const {t,d,b,bt}=totals(),p=pct(d,t),pend=S.tuition.filter(x=>!x.done).length,ch=S.subjects.flatMap(s=>s.chapters);
+ const F=[['Total Chapters',t],['Completed',d],...[1,2,3].map(k=>['Revised '+k+'×',ch.filter(c=>c.done&&(c.rev||0)>=k).length])];
+ const mx=Math.max(1,t),H=170,hp=v=>v/mx*H,sel=Math.min(selCol,4);
+ const ya=[1,.75,.5,.25].map(f=>`<span style="bottom:${f*H}px">${Math.round(f*mx)}</span>`).join('');
+ const cols=F.map(([l,v],i)=>{const h=hp(v),n=F[i+1],pc=i?pct(v,F[i-1][1]):100;
+  const flow=n&&h?`<i class="fl" style="height:${h}px;clip-path:polygon(0 0,100% ${(1-hp(n[1])/h)*100}%,100% 100%,0 100%)"></i>`:'';
+  const tip=i===sel?`<div class="tip ${i>2?'r':''}" style="bottom:${h+24}px">${i?`${v} chapters | Conversion: <b>${pc}%</b> | Drop-off: <b>-${100-pc}%</b>`:`${v} chapters in total`}</div>`:'';
+  return `<div class="fc ${i===sel?'on':''}" data-a="col" data-i="${i}"><div class="fh"><small>${l}</small><b>${v}</b></div><div class="fb">${flow}<i class="fbar" style="height:${h}px"></i><u class="hd" style="bottom:${h+5}px"></u>${tip}</div></div>`}).join('');
+ const rows=S.subjects.map(s=>{const dn=s.chapters.filter(c=>c.done).length;return `<div class="ln"><span>${esc(s.name)}</span><em>${dn}/${s.chapters.length}</em></div>${pbar(pct(dn,s.chapters.length),col(s))}`}).join('')||'<div class="mu">Add a subject in the Subjects tab.</div>';
+ const rv=S.subjects.map(s=>({n:s.name,p:Math.max(3,pct(s.chapters.reduce((a,c)=>a+(c.rev||0),0),s.chapters.length*3))})),N=rv.length;
+ const top=rv.reduce((a,x)=>x.p>(a?a.p:-1)?x:a,null),ti=rv.indexOf(top);
+ const rch=N?`<div class="rc">${rv.map(x=>`<i title="${esc(x.n)} ${x.p}%" style="height:${x.p}%"></i>`).join('')}<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline vector-effect="non-scaling-stroke" points="${rv.map((x,i)=>((i+.5)/N*100)+','+(100-x.p)).join(' ')}"/></svg>${top.p>3?`<span class="t2" style="left:${(ti+.5)/N*100}%;bottom:${top.p}%">${top.p}%</span>`:''}</div>`:'<div class="mu" style="margin-top:20px">No subjects yet.</div>';
+ const days=[...Array(14)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-13+i);const m=S.log[dk(x)]||0;return{m,w:x.toLocaleDateString('en-US',{weekday:'short'}),n:Math.min(10,Math.ceil(m/15))}});
+ const pk=days.reduce((a,x,i)=>x.m>days[a].m?i:a,0),df=wkMin(0)-wkMin(-1);
+ const dch=days.map((x,i)=>`<div class="dc">${i===pk&&x.m?`<span class="pkt" style="bottom:${x.n*11+8}px">Peak: <b>${x.w}</b></span>`:''}${'<u></u>'.repeat(x.n)}</div>`).join('');
+ const dots=[...Array(14)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-13+i);return `<u class="${S.log[dk(x)]>0?'on':''}"></u>`}).join('');
+ let cd='—';
+ if(S.exam.date){const n=Math.ceil((new Date(S.exam.date+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5);cd=n>0?n+'d':n===0?'Today':'Over'}
+ const exf=showExam?`<div class="add" style="flex-wrap:wrap"><input id="exn" placeholder="Exam name" value="${esc(S.exam.name)}"><input id="exd" type="date" value="${S.exam.date}"><button class="btn" data-a="exam">Save</button></div>`:'';
+ return `<div class="g2"><div class="card"><div class="ct">Syllabus${dd('subj')}</div><div class="scr"><div class="fun"><div class="ya">${ya}</div><div class="fcs">${cols}</div></div></div>
+ <div class="pr"><div class="ph"><span>✦ What would you like to log next?</span><span>⌃</span></div><div class="pi">I studied for <input class="chip" id="mins" type="number" min="1" placeholder="/minutes"> minutes today <button class="btn" data-a="addlog">Add</button><button class="ghost" data-a="sublog">Reset today</button></div></div></div>
+ <div class="card"><div class="ct">Chapters Done${dd('subj')}</div><div class="big">${d}<small>/ ${t}</small></div><div class="sl">${rows}</div></div></div>
+ <div class="g2" style="margin-top:14px"><div class="g3"><div class="card"><div class="ct">Revision${dd('rev')}</div>${rch}</div>
+ <div class="card"><div class="ct">Study Hours<button class="dd" data-a="focuslog" title="Log time">···</button></div><div class="hr"><div class="big">${hh(wkMin(0))}</div><div class="dch">${dch}</div><div class="vs">vs last week<b>${df<0?'−':'+'}${hh(Math.abs(df))}</b></div></div></div></div>
+ <div class="card ins"><span class="pl">💡 Insights</span><div><div class="n">${p}%</div><div class="sub">of all chapters completed</div></div></div></div>
+ <div class="g4"><div class="card"><div class="ct">Backlog${dd('back')}</div><div class="big">${b+bt}</div><div class="sub">chapters + topics pending</div></div>
+ <div class="card"><div class="ct">Tuition Tasks${dd('tui')}</div><div class="big">${pend}</div><div class="sub">pending</div></div>
+ <div class="card"><div class="ct">Study Streak</div><div class="big">${streak()}<small>days</small></div><div class="dots">${dots}</div></div>
+ <div class="card"><div class="ct">${esc(S.exam.name||'Exam')}<button class="ghost" data-a="setexam">${showExam?'Close':'Edit'}</button></div><div class="big">${cd}</div><div class="sub">${S.exam.date?'until exam':'set your exam date'}</div>${exf}</div></div>
+ <div class="rs"><button class="ghost" data-a="reset">${armed?'Sure? Click again to delete all data':'Reset all data'}</button></div>`;
+}
+
+const tpRow=(s,c,t)=>`<div class="tp ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-a="togt" data-s="${s.id}" data-c="${c.id}" data-t="${t.id}"><span class="nm">${esc(t.name)}</span><button class="ghost ${t.backlog?'on':''}" data-a="flagt" data-s="${s.id}" data-c="${c.id}" data-t="${t.id}" title="Mark as backlog">🚩</button><button class="ghost x" data-a="deltp" data-s="${s.id}" data-c="${c.id}" data-t="${t.id}">✕</button></div>`;
+function chRow(s,c,mode){
+ const ts=tps(c),dn=ts.filter(x=>x.done).length,bk=mode==='bk',open=bk||c.open;
+ const tg=bk?'':`<button class="ghost" data-a="open" data-s="${s.id}" data-c="${c.id}">📑 ${ts.length?dn+'/'+ts.length:'Topics'}</button>`;
+ const blk=open?`<div class="tpw">${ts.filter(x=>!bk||!x.done).map(x=>tpRow(s,c,x)).join('')}${bk?'':`<div class="add"><input id="t_${c.id}" placeholder="Topic name (comma separated)" data-entert="${s.id}|${c.id}"><button class="btn" data-a="addtp" data-s="${s.id}" data-c="${c.id}">+ Topic</button></div>`}</div>`:'';
+ return `<div class="ch ${c.done?'done':''}"><input type="checkbox" ${c.done?'checked':''} data-a="tog" data-s="${s.id}" data-c="${c.id}"><span class="nm">${esc(c.name)}</span>
+ <button class="ghost ${c.backlog?'on':''}" data-a="flag" data-s="${s.id}" data-c="${c.id}" title="Mark as backlog">🚩</button>
+ <button class="ghost rv ${c.rev?'on':''}" data-a="rev" data-s="${s.id}" data-c="${c.id}" title="Revision count (0-3)">Rev ${c.rev||0}/3</button>
+ ${tg}<button class="ghost x" data-a="delc" data-s="${s.id}" data-c="${c.id}">✕</button>${blk}</div>`;
+}
+
+function vSubjects(){
+ const form=`<div class="card"><h3>New subject</h3><div class="add" style="margin-top:0"><input id="sn" placeholder="Subject name"><select id="st"><option value="regular">Regular</option><option value="backlog">Backlog subject</option></select><button class="btn" data-a="adds">Add</button></div></div>`;
+ const list=S.subjects.map(s=>{const dn=s.chapters.filter(c=>c.done).length;
+  return `<div class="card"><div class="row"><b class="sp">${esc(s.name)} ${s.type==='backlog'?'<span class="tag b">backlog</span>':''}</b><span class="mu">${dn}/${s.chapters.length} · ${pct(dn,s.chapters.length)}%</span><button class="ghost ${s.revising?'rv on':''}" data-a="revtog" data-s="${s.id}">🔁 ${s.revising?'Revising':'Revise'}</button><button class="ghost x" data-a="dels" data-s="${s.id}">🗑</button></div>
+  <div style="margin:8px 0">${pbar(pct(dn,s.chapters.length),col(s))}</div>
+  ${s.chapters.map(c=>chRow(s,c)).join('')||'<div class="mu">No chapters yet.</div>'}
+  <div class="add"><input id="c_${s.id}" placeholder="Chapter name (comma separated for many)" data-enter="${s.id}"><button class="btn" data-a="addc" data-s="${s.id}">+ Chapter</button></div></div>`}).join('');
+ return form+(list||'<div class="empty">No subjects yet. Add one above.</div>')+`<div class="mu">🚩 backlog · 📑 topics · Rev = revision count · ✕ remove</div>`;
+}
+
+function vBack(){
+ let n=0,nt=0;const out=S.subjects.map(s=>{const cs=s.chapters.filter(c=>isBk(s,c));const ps=s.chapters.filter(c=>!c.done&&!isBk(s,c)&&tps(c).some(x=>!x.done&&x.backlog));if(!cs.length&&!ps.length)return'';n+=cs.length;ps.forEach(c=>nt+=tps(c).filter(x=>!x.done&&x.backlog).length);
+  return `<div class="card"><div class="row"><b class="sp">${esc(s.name)}</b><span class="tag b">${cs.length+ps.length} pending</span></div>${cs.map(c=>chRow(s,c,'bk')).join('')}${ps.map(c=>`<div class="ch"><span class="nm">${esc(c.name)} <span class="mu">(these topics only)</span></span><div class="tpw">${tps(c).filter(x=>!x.done&&x.backlog).map(x=>tpRow(s,c,x)).join('')}</div></div>`).join('')}</div>`}).join('');
+ const form=`<div class="card ask"><h3>✦ Add backlog</h3><div class="add" style="flex-wrap:wrap;margin-top:0"><input id="bs" list="sl" placeholder="Subject" style="flex:1 1 130px"><input id="bc" placeholder="Chapter (comma separated)" style="flex:2 1 160px"><input id="bt" placeholder="Topic (optional)" style="flex:2 1 160px"><button class="btn" data-a="addbk">+ Backlog</button></div>${subOpts()}<div class="mu" style="margin-top:6px">Chapter only → whole chapter is backlog. Chapter + topic → only that topic is backlog (added to the chapter if it exists). A new subject name creates the subject.</div></div>`;
+ return form+`<div class="card"><b>Total backlog: ${n} chapters + ${nt} topics</b><div class="mu">Ticking an item clears it from backlog. All pending chapters of a backlog subject show here too.</div></div>`+(out||'<div class="empty">🎉 No backlog!</div>');
+}
+
+function vRev(){
+ if(!S.subjects.length)return '<div class="empty">Add subjects first.</div>';
+ const act=S.subjects.filter(s=>s.revising),idle=S.subjects.filter(s=>!s.revising);
+ const card=s=>{const sum=s.chapters.reduce((a,c)=>a+(c.rev||0),0),p=pct(sum,s.chapters.length*3);
+  return `<div class="card"><div class="row"><b class="sp">${esc(s.name)}</b><span class="mu">${p}% revised</span><button class="ghost" data-a="revtog" data-s="${s.id}">Stop</button></div><div style="margin:8px 0">${pbar(p,col(s))}</div>${s.chapters.map(c=>`<div class="ch ${c.done?'':''}"><span class="nm">${esc(c.name)} ${c.done?'':'<span class="tag">not finished</span>'}</span><button class="ghost rv ${c.rev?'on':''}" data-a="rev" data-s="${s.id}" data-c="${c.id}">Rev ${c.rev||0}/3</button></div>`).join('')||'<div class="mu">No chapters yet.</div>'}</div>`};
+ return `<div class="card"><b>Revision in progress: ${act.length} subject${act.length===1?'':'s'}</b><div class="mu">Start revision on a subject, then tap Rev to count each round (up to 3).</div></div>`+(act.map(card).join('')||'<div class="empty">No subject under revision yet.</div>')+(idle.length?`<div class="card"><h3>Start revising</h3>${idle.map(s=>`<div class="ch"><span class="nm">${esc(s.name)}</span><button class="btn" data-a="revtog" data-s="${s.id}">🔁 Start</button></div>`).join('')}</div>`:'');
+}
+
+function vTuition(){
+ const list=[...S.tuition].reverse().sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:0),pend=S.tuition.filter(x=>!x.done).length;
+ const rows=list.map(x=>`<div class="ch ${x.done?'done':''}"><div class="sp"><b>${esc(x.s)}</b> <span class="tag ${x.date===TD()?'':'g'}" style="${x.date===TD()?'':'display:none'}">Today</span> <span class="mu">· ${fmt(x.date)}</span><div class="nm" style="padding:0">${esc(x.text)}</div></div><button class="ghost ${x.done?'okb':''}" data-a="tutog" data-t="${x.id}">${x.done?'✔ Done':'Mark done'}</button><button class="ghost x" data-a="deltu" data-t="${x.id}">✕</button></div>`).join('');
+ return `<div class="card ask"><h3>✦ What happened in tuition today?</h3><div class="add" style="flex-wrap:wrap;margin-top:0"><input id="us" list="sl" placeholder="Subject" style="flex:1 1 120px"><input id="ux" placeholder="What was taught / homework given" style="flex:3 1 200px"><input id="ud" type="date" value="${TD()}"><button class="btn" data-a="addtu">+ Add</button></div>${subOpts()}</div>
+ <div class="card"><div class="row"><h3 class="sp" style="margin:0">Tuition log</h3><span class="tag ${pend?'b':'g'}">${pend} pending</span></div>${rows||'<div class="empty">Nothing logged yet.</div>'}<div class="mu" style="margin-top:8px">Tap "Mark done" once you have finished that work.</div></div>`;
+}
+
+function vTests(){
+ const opts=S.subjects.map(s=>`<option>${esc(s.name)}</option>`).join('');
+ const rows=[...S.tests].reverse().map(x=>{const p=pct(x.m,x.t);return `<div class="ch"><span class="nm"><b>${esc(x.n)}</b> <span class="mu">${esc(x.s||'')} · ${x.d}</span></span><b style="color:${p>=60?'var(--ok)':p>=40?'var(--warn)':'var(--bad)'}">${x.m}/${x.t} (${p}%)</b><button class="ghost x" data-a="delt" data-t="${x.id}">✕</button></div>`}).join('');
+ const avg=S.tests.length?Math.round(S.tests.reduce((a,x)=>a+pct(x.m,x.t),0)/S.tests.length):0;
+ return `<div class="card"><h3>Add test / mock score</h3><div class="add" style="flex-wrap:wrap;margin-top:0"><input id="tn" placeholder="Test name" style="flex:2 1 140px"><select id="ts" style="flex:1 1 110px">${opts||'<option value="">—</option>'}</select><input id="tm" type="number" placeholder="Scored" style="width:90px"><input id="tt" type="number" placeholder="Total" style="width:80px"><button class="btn" data-a="addt">Add</button></div></div>
+ <div class="card"><h3>Scores ${S.tests.length?`<span class="mu">· average ${avg}%</span>`:''}</h3>${rows||'<div class="empty">No tests yet.</div>'}</div>`;
+}
+
+function render(){
+ const tabs=[['dash','Home'],['subj','Subjects'],['back','Backlog'],['rev','Revision'],['tui','Tuition'],['test','Tests']];
+ document.getElementById('ttl').textContent={dash:'Overview',subj:'Subjects',back:'Backlog',rev:'Revision',tui:'Tuition',test:'Tests'}[tab];
+ document.getElementById('dt').innerHTML=tab==='dash'?`<span class="pill">${CAL}${wkLbl(0)}</span><span class="cmp">compared to</span><span class="pill">${CAL}${wkLbl(-1)}</span>`:'';
+ document.getElementById('nav').innerHTML=tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="tab" data-k="${k}">${l}</button>`).join('');
+ document.getElementById('app').innerHTML={dash:vDash,subj:vSubjects,back:vBack,rev:vRev,tui:vTuition,test:vTests}[tab]();
+}
+
+function addTopics(c,txt){txt.split(',').map(x=>x.trim()).filter(Boolean).forEach(n=>{tps(c).push({id:uid(),name:n,done:false,backlog:false});c.done=false})}
+function addChapters(sid,txt){const s=S.subjects.find(x=>x.id===sid);if(!s)return;
+ txt.split(',').map(x=>x.trim()).filter(Boolean).forEach(n=>s.chapters.push({id:uid(),name:n,done:false,backlog:false,rev:0}))}
+
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const a=el.dataset.a,sid=el.dataset.s,cid=el.dataset.c,v=id=>document.getElementById(id);
+ const [s,c]=find(sid,cid);
+ if(a==='tab'){tab=el.dataset.k;armed=false}
+ else if(a==='col'){selCol=+el.dataset.i}
+ else if(a==='setexam'){showExam=!showExam}
+ else if(a==='focuslog'){tab='dash'}
+ else if(a==='link'){try{navigator.clipboard.writeText(location.href);el.textContent='✓'}catch(x){}return}
+ else if(a==='tog'&&c){c.done=el.checked;if(c.done){c.backlog=false;tps(c).forEach(x=>{x.done=true;x.backlog=false})}}
+ else if(a==='flag'&&c){c.backlog=!c.backlog;if(c.backlog)c.done=false}
+ else if(a==='rev'&&c){c.rev=((c.rev||0)+1)%4}
+ else if(a==='open'&&c){c.open=!c.open}
+ else if(a==='togt'&&c){const t=tps(c).find(x=>x.id===el.dataset.t);if(t){t.done=el.checked;if(t.done)t.backlog=false;c.done=tps(c).every(x=>x.done);if(c.done)c.backlog=false}}
+ else if(a==='flagt'&&c){const t=tps(c).find(x=>x.id===el.dataset.t);if(t){t.backlog=!t.backlog;if(t.backlog){t.done=false;c.done=false}}}
+ else if(a==='deltp'&&c){c.topics=tps(c).filter(x=>x.id!==el.dataset.t)}
+ else if(a==='addtp'&&c){const i=v('t_'+cid);if(!i||!i.value.trim())return;addTopics(c,i.value)}
+ else if(a==='addbk'){const sn=v('bs').value.trim(),cn=v('bc').value.trim(),tn=v('bt').value.trim();if(!sn||!cn)return;
+  let sj=S.subjects.find(x=>x.name.toLowerCase()===sn.toLowerCase());if(!sj){sj={id:uid(),name:sn,type:'regular',chapters:[]};S.subjects.push(sj)}
+  const getc=(n,bk)=>{let ch=sj.chapters.find(x=>x.name.toLowerCase()===n.toLowerCase());if(!ch){ch={id:uid(),name:n,done:false,backlog:bk,rev:0};sj.chapters.push(ch)}return ch};
+  if(tn){const ch=getc(cn,false);tn.split(',').map(x=>x.trim()).filter(Boolean).forEach(n=>tps(ch).push({id:uid(),name:n,done:false,backlog:true}));ch.done=false}
+  else cn.split(',').map(x=>x.trim()).filter(Boolean).forEach(n=>{const ch=getc(n,true);ch.backlog=true;ch.done=false})}
+ else if(a==='revtog'&&s){s.revising=!s.revising}
+ else if(a==='addtu'){const sn=v('us').value.trim(),tx=v('ux').value.trim(),dt=v('ud').value||TD();if(!sn||!tx)return;S.tuition.push({id:uid(),s:sn,text:tx,date:dt,done:false})}
+ else if(a==='tutog'){const x=S.tuition.find(y=>y.id===el.dataset.t);if(x)x.done=!x.done}
+ else if(a==='deltu'){S.tuition=S.tuition.filter(y=>y.id!==el.dataset.t)}
+ else if(a==='delc'&&s){s.chapters=s.chapters.filter(x=>x.id!==cid)}
+ else if(a==='dels'){S.subjects=S.subjects.filter(x=>x.id!==sid)}
+ else if(a==='adds'){const n=v('sn').value.trim();if(!n)return;S.subjects.push({id:uid(),name:n,type:v('st').value,chapters:[]})}
+ else if(a==='addc'){const i=v('c_'+sid);if(!i.value.trim())return;addChapters(sid,i.value)}
+ else if(a==='addlog'){const m=parseInt(v('mins').value);if(!(m>0))return;const k=TD();S.log[k]=(S.log[k]||0)+m}
+ else if(a==='sublog'){delete S.log[TD()]}
+ else if(a==='exam'){S.exam={name:v('exn').value.trim(),date:v('exd').value};showExam=false}
+ else if(a==='addt'){const n=v('tn').value.trim(),m=parseFloat(v('tm').value),t=parseFloat(v('tt').value);if(!n||isNaN(m)||!(t>0))return;S.tests.push({id:uid(),n,s:v('ts').value,m,t,d:TD()})}
+ else if(a==='delt'){S.tests=S.tests.filter(x=>x.id!==el.dataset.t)}
+ else if(a==='reset'){if(!armed){armed=true;render();return}S={subjects:[],tests:[],log:{},exam:{name:'',date:''},tuition:[]};armed=false}
+ save();render();
+ if(a==='focuslog'){const m=v('mins');if(m){m.focus();m.scrollIntoView({block:'center'})}}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;const d=e.target.dataset;
+ if(d.enter){addChapters(d.enter,e.target.value);save();render()}
+ else if(d.entert){const [sid,cid]=d.entert.split('|'),[,c]=find(sid,cid);if(c){addTopics(c,e.target.value);save();render()}}
+});
+let lastDay=TD();
+const rollover=()=>{if(TD()!==lastDay){lastDay=TD();render()}};
+setInterval(rollover,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollover()});
+render();
+</script>
+</body>
+</html>
